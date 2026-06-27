@@ -1,0 +1,141 @@
+﻿@model IEnumerable<MMS.Models.Product>
+
+@{
+    ViewBag.Title = "Home";
+}
+
+<style>
+    body {
+        background: #f5f7fa;
+    }
+
+    .hero {
+        background: linear-gradient(135deg,#2ecc71,#27ae60);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0px 5px 15px rgba(0,0,0,.15);
+    }
+
+        .hero h1 {
+            font-weight: bold;
+        }
+
+    .section-title {
+        color: #2c3e50;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,.08);
+        margin-bottom: 25px;
+        overflow: hidden;
+        transition: .3s;
+        text-align: center;
+        height: 430px;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.15);
+        }
+
+    .product-img {
+        background: #f8f9fa;
+        height: 180px;
+        padding: 15px;
+        text-align: center;
+    }
+
+        .product-img img {
+            max-width: 100%;
+            max-height: 150px;
+        }
+
+    .price {
+        color: #27ae60;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .stock {
+        color: #7f8c8d;
+        margin-bottom: 15px;
+    }
+
+    .btn-cart {
+        width: 90%;
+        margin-bottom: 10px;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="hero">
+
+    <h1>🛒 Mart Management System</h1>
+
+    <h4>Welcome, <strong>@Session["UserName"]</strong></h4>
+
+    <p>
+        Browse products, add them to your cart and enjoy a simple shopping experience.
+    </p>
+
+</div>
+
+<h2 class="section-title">🔥 Latest Products</h2>
+
+<div class="row">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3">
+
+            <div class="product-card">
+
+                <div class="product-img">
+
+                    @if (!String.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@Url.Content("~/Images/Products/" + item.ImagePath)" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/150" />
+                    }
+
+                </div>
+
+                <div style="padding:15px;">
+
+                    <h4>@item.ProductName</h4>
+
+                    <p class="price">
+                        Rs. @item.Price
+                    </p>
+
+                    <p class="stock">
+                        Stock Available : @item.Quantity
+                    </p>
+
+                    <a href="@Url.Action("AddToCart","Cart",new { id=item.ProductID })"
+                       class="btn btn-success btn-cart">
+                        🛒 Add To Cart
+                    </a>
+
+                    <a href="@Url.Action("Index","Product")"
+                       class="btn btn-primary btn-cart">
+                        View All Products
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

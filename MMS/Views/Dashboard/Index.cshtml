@@ -1,0 +1,80 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2 style="margin-bottom:20px;">📊 Admin Dashboard</h2>
+
+<div class="row">
+
+    <!-- PRODUCTS -->
+    <div class="col-md-3">
+        <div style="background:white;
+                    padding:20px;
+                    border-radius:15px;
+                    box-shadow:0px 6px 15px rgba(0,0,0,0.1);
+                    text-align:center;">
+
+            <h3 style="color:#4e54c8;">@ViewBag.Products</h3>
+            <p>Total Products</p>
+
+        </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="col-md-3">
+        <div style="background:white;
+                    padding:20px;
+                    border-radius:15px;
+                    box-shadow:0px 6px 15px rgba(0,0,0,0.1);
+                    text-align:center;">
+
+            <h3 style="color:#11998e;">@ViewBag.Categories</h3>
+            <p>Categories</p>
+
+        </div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div class="col-md-3">
+        <div style="background:white;
+                    padding:20px;
+                    border-radius:15px;
+                    box-shadow:0px 6px 15px rgba(0,0,0,0.1);
+                    text-align:center;">
+
+            <h3 style="color:#ff6b6b;">@ViewBag.Customers</h3>
+            <p>Customers</p>
+
+        </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="col-md-3">
+        <div style="background:white;
+                    padding:20px;
+                    border-radius:15px;
+                    box-shadow:0px 6px 15px rgba(0,0,0,0.1);
+                    text-align:center;">
+
+            <h3 style="color:#f39c12;">@ViewBag.Orders</h3>
+            <p>Orders</p>
+
+        </div>
+    </div>
+
+</div>
+
+<br />
+
+<!-- QUICK INFO BOX -->
+<div style="background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0px 6px 15px rgba(0,0,0,0.1);">
+
+    <h4>👋 Welcome to Mart Management System</h4>
+    <p>
+        Use sidebar navigation to manage products, categories, suppliers, and orders.
+    </p>
+
+</div>

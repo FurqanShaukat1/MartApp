@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="76353e8c80964ab6a68c64f8046ee7fe" Name="Diagram1">
+        <EntityTypeShape EntityType="MartManagementSystemModel.Cart" Width="1.5" PointX="5.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.Category" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.Customer" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.Feedback" Width="1.5" PointX="3" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.OrderDetail" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.Order" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.Payment" Width="1.5" PointX="5.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.Product" Width="1.5" PointX="3" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MartManagementSystemModel.User" Width="1.5" PointX="1.5" PointY="12.25" IsExpanded="true" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Cart_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Cart_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Customer_User" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Feedback_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Order_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_OrderDetails_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_OrderDetails_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Payment_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="MartManagementSystemModel.FK_Product_Supplier" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,152 @@
+﻿@model IEnumerable<MMS.Models.Product>
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .page-title {
+        margin-bottom: 25px;
+        color: #2c3e50;
+        font-weight: bold;
+    }
+
+    .product-card {
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0px 6px 15px rgba(0,0,0,0.06);
+        overflow: hidden;
+        text-align: center;
+        transition: 0.3s;
+        border: 1px solid #eee;
+        height: 430px;
+        margin-bottom: 30px;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.12);
+        }
+
+    .product-img {
+        height: 160px;
+        display: table;
+        width: 100%;
+    }
+
+        .product-img span {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .product-img img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+    .price {
+        color: #27ae60;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .stock {
+        color: #7f8c8d;
+        font-size: 13px;
+    }
+
+    .btn-cart {
+        width: 100%;
+        border-radius: 10px;
+        font-weight: bold;
+        margin-bottom: 6px;
+    }
+</style>
+
+<h2 class="page-title">🛍️ Products</h2>
+
+<div style="margin-bottom:20px;">
+    <a href="@Url.Action("Create","Product")"
+       class="btn btn-primary"
+       style="border-radius:10px;">
+        ➕ Create New Product
+    </a>
+</div>
+
+<div class="row">
+
+    @foreach (var item in Model)
+    {
+    <!-- 3 PRODUCTS PER ROW -->
+        <div class="col-md-4 col-sm-6">
+
+            <div class="product-card">
+
+                <!-- IMAGE -->
+                <div class="product-img">
+                    <span>
+
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@Url.Content("~/Images/Products/" + item.ImagePath)" />
+                        }
+                        else
+                        {
+                            <img src="https://via.placeholder.com/140"
+                                 alt="No Image" />
+                        }
+
+                    </span>
+                </div>
+
+                <!-- PRODUCT INFO -->
+                <div style="padding:10px;">
+
+                    <h4 style="color:#2c3e50;font-weight:bold;">
+                        @item.ProductName
+                    </h4>
+
+                    <p class="price">
+                        Rs @item.Price
+                    </p>
+
+                    <p class="stock">
+                        Stock: @item.Quantity
+                    </p>
+
+                </div>
+
+                <!-- BUTTONS -->
+                <div style="padding:10px 15px 15px 15px;">
+
+                    <a href="@Url.Action("AddToCart","Cart", new { id = item.ProductID })"
+                       class="btn btn-success btn-cart">
+                        🛒 Add to Cart
+                    </a>
+
+                    <a href="@Url.Action("Details","Product", new { id = item.ProductID })"
+                       class="btn btn-info btn-cart">
+                        👁 View Details
+                    </a>
+
+                    <a href="@Url.Action("Edit","Product", new { id = item.ProductID })"
+                       class="btn btn-warning btn-cart">
+                        ✏ Edit
+                    </a>
+
+                    <a href="@Url.Action("Delete","Product", new { id = item.ProductID })"
+                       class="btn btn-danger btn-cart">
+                        🗑 Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

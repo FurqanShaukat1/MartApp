@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Mart Management System</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            background: #eef2f7;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100%;
+            background: linear-gradient(180deg,#198754,#146c43);
+            box-shadow: 2px 0 10px rgba(0,0,0,.2);
+        }
+
+        .logo {
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            font-size: 26px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255,255,255,.2);
+        }
+
+        .menu {
+            margin-top: 20px;
+        }
+
+            .menu a {
+                display: block;
+                color: white;
+                text-decoration: none;
+                padding: 14px 25px;
+                font-size: 15px;
+                transition: .3s;
+            }
+
+                .menu a:hover {
+                    background: rgba(255,255,255,.18);
+                    padding-left: 35px;
+                }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 240px;
+            min-height: 100vh;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            background: white;
+            height: 70px;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+
+        .page-title {
+            float: left;
+        }
+
+        .user-info {
+            float: right;
+            margin-top: 8px;
+        }
+
+            .user-info strong {
+                color: #198754;
+            }
+
+        .content {
+            padding: 30px;
+        }
+
+        .content-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: gray;
+            margin-top: 30px;
+        }
+
+        .clearfix {
+            clear: both;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            🛒 MART
+        </div>
+
+        <div class="menu">
+
+            @Html.ActionLink("🏠 Dashboard", "Index", "Dashboard")
+
+            @Html.ActionLink("🏡 Home", "Index", "Home")
+
+            @Html.ActionLink("🛍 Products", "Index", "Product")
+
+            @Html.ActionLink("📂 Categories", "Index", "Category")
+
+            @Html.ActionLink("🚚 Suppliers", "Index", "Supplier")
+
+            @Html.ActionLink("🛒 Cart", "Index", "Cart")
+
+            @Html.ActionLink("🚪 Logout", "Logout", "Account")
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <h3 style="margin:0;color:#2c3e50;">
+                    @ViewBag.Title
+                </h3>
+
+            </div>
+
+            <div class="user-info">
+
+                Welcome,
+                <strong>
+                    @(Session["UserName"] ?? "Guest")
+                </strong>
+
+            </div>
+
+            <div class="clearfix"></div>
+
+        </div>
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+            <div class="content-box">
+
+                @RenderBody()
+
+            </div>
+
+        </div>
+
+        <footer>
+
+            © @DateTime.Now.Year Mart Management System | Developed using ASP.NET MVC
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
